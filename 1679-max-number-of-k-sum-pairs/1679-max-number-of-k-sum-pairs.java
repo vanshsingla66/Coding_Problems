@@ -1,22 +1,16 @@
 class Solution {
     public int maxOperations(int[] nums, int k) {
-        Arrays.sort(nums);
-        int left = 0;
-        int right = nums.length-1;
+        HashMap<Integer,Integer> hs = new HashMap<>();
         int count = 0;
-
-        while(left<right){
-            int t = nums[left]+nums[right];
-            if(t==k){
+        for(int i=0;i<nums.length;i++){
+            int need = k-nums[i];
+            if(hs.containsKey(need) && hs.get(need)>0){
                 count++;
-                left++;
-                right--;
-            }
-            else if(t<k){
-                left++;
+
+                hs.put(need, hs.get(need)-1);
             }
             else{
-                right--;
+                hs.put(nums[i],hs.getOrDefault(nums[i],0)+1);
             }
         }
         return count;
